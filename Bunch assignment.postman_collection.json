@@ -1,0 +1,139 @@
+{
+	"info": {
+		"_postman_id": "3a31aa4a-2725-41ad-821a-9e43ed67ada8",
+		"name": "Bunch assignment",
+		"description": "Postman collection to test the Communication Aggregator (Option A).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "24712850"
+	},
+	"item": [
+		{
+			"name": "Create message - Email",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"channel\": \"email\",\n  \"to\": \"user@example.com\",\n  \"subject\": \"Welcome\",\n  \"body\": \"Hello from aggregator (email)\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/messages",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"messages"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create message - SMS",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"channel\": \"sms\",\n  \"to\": \"+911234567890\",\n  \"body\": \"Hello from aggregator (sms)\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/messages",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"messages"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create message - WhatsApp",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"channel\": \"whatsapp\",\n  \"to\": \"+911234567890\",\n  \"body\": \"Hello from aggregator (whatsapp)\"\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/messages",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"messages"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Send a test log to Logging Service",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"timestamp\": \"{{timestamp}}\",\n  \"trace_id\": \"test-trace-{{random}}\",\n  \"service\": \"postman-test\",\n  \"event\": \"manual_log\",\n  \"message_id\": \"manual-1\",\n  \"detail\": \"This is a test log sent from Postman\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3100/logs",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3100",
+					"path": [
+						"logs"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"exec": [
+					"pm.variables.set('timestamp', new Date().toISOString());",
+					"pm.variables.set('random', Math.floor(Math.random()*10000));",
+					"if(!pm.environment.get('baseUrl')) { pm.environment.set('baseUrl','http://localhost:3000'); }"
+				],
+				"type": "text/javascript"
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000"
+		}
+	]
+}
